@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">SpeakUp+</string>
+
+    <string-array name="complaint_categories">
+        <item>Academic</item>
+        <item>Facility</item>
+        <item>Staff Behavior</item>
+        <item>Technical Issue</item>
+        <item>Others</item>
+    </string-array>
+
+    <string name="select_category_prompt">Select Category</string>
+
+    <string-array name="filter_status">
+        <item>All Status</item>
+        <item>Pending</item>
+        <item>Reviewed</item>
+        <item>Resolved</item>
+    </string-array>
+
+    <string-array name="filter_urgency">
+        <item>All Urgency</item>
+        <item>Urgent</item>
+        <item>Not Urgent</item>
+    </string-array>
+
+    <string-array name="admin_status_options">
+        <item>Pending</item>
+        <item>Reviewed</item>
+        <item>Resolved</item>
+    </string-array>
+</resources>

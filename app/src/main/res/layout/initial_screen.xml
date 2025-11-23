@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E76883">
+
+    <FrameLayout
+        android:id="@+id/avatar_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/white_circle_background"
+            android:layout_width="350dp"
+            android:layout_height="350dp"
+            android:layout_marginStart="150dp"
+            android:layout_marginTop="80dp"
+            android:src="@drawable/white_circle"/>
+
+        <ImageView
+            android:id="@+id/avatar_image"
+            android:layout_width="250dp"
+            android:layout_height="250dp"
+            android:src="@drawable/avatar_hi"
+            android:layout_marginStart="190dp"
+            android:layout_marginTop="120dp"/>
+
+        <ImageView
+            android:id="@+id/chat_bubble"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:src="@drawable/chat_bubble"
+            android:scaleX="-1"
+
+            android:layout_marginStart="100dp"
+            android:layout_marginTop="80dp"/>
+
+        <TextView
+            android:id="@+id/text1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="Hi there!"
+            android:textSize="25sp"
+            android:textColor="@color/black"
+
+            android:layout_marginStart="120dp"
+            android:layout_marginTop="130dp"/>
+
+        <TextView
+            android:id="@+id/greeting_text"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="Your Voice, \nShapes Campus."
+            android:textColor="@color/black"
+            android:textSize="30sp"
+            android:textStyle="bold"
+
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="450dp"/>
+
+        <Button
+            android:id="@+id/get_started_button"
+            android:layout_width="280dp"
+            android:layout_height="50dp"
+            android:text="Get Started"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+
+            android:layout_gravity="center"
+            android:layout_marginTop="250dp"
+
+            android:background="@drawable/gradient_background"/>
+
+        <TextView
+            android:id="@+id/text2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="Already have an account? Sign In"
+            android:textColor="@color/black"
+            android:textSize="15sp"
+
+            android:gravity="center"
+            android:layout_marginTop="600dp"/>
+
+    </FrameLayout>
+
+
+</LinearLayout>

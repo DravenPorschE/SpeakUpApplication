@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <!-- Your page content -->
+    <ScrollView
+        android:id="@+id/content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/footer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- content inside -->
+        <LinearLayout
+            android:id="@+id/scrollable_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Header -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tracking Status"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:textColor="#740938"
+                android:layout_marginBottom="24dp"/>
+
+            <!-- Pending Complaints Section -->
+            <TextView
+                android:id="@+id/pending_complaints_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Pending Complaints"
+                android:textColor="#333333"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+
+            <FrameLayout
+                android:id="@+id/container_pending"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:background="@android:color/white"
+                android:elevation="2dp"
+                android:layout_marginBottom="24dp">
+
+                <!-- ScrollView with ONE child: a LinearLayout -->
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:id="@+id/linear_pending_items"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"/>
+
+                </ScrollView>
+
+                <!-- Empty message on top when no items -->
+                <TextView
+                    android:id="@+id/tv_empty_pending"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="No pending complaints yet..."
+                    android:gravity="center"
+                    android:textStyle="italic"
+                    android:textColor="#999999"
+                    android:textSize="14sp"
+                    android:visibility="visible"/>
+
+            </FrameLayout>
+
+            <!-- Reviewed Complaints Section -->
+            <TextView
+                android:id="@+id/reviewed_complaints_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Reviewed Complaints"
+                android:textColor="#333333"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+
+            <FrameLayout
+                android:id="@+id/container_reviewed"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:background="@android:color/white"
+                android:elevation="2dp"
+                android:layout_marginBottom="24dp">
+
+                <!-- ScrollView with ONE child: a LinearLayout -->
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:id="@+id/linear_reviewed_items"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"/>
+
+                </ScrollView>
+
+                <!-- Empty message on top when no items -->
+                <TextView
+                    android:id="@+id/tv_empty_reviewed"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="No reviewed complaints yet..."
+                    android:gravity="center"
+                    android:textStyle="italic"
+                    android:textColor="#999999"
+                    android:textSize="14sp"
+                    android:visibility="visible"/>
+
+            </FrameLayout>
+
+            <!-- Resolved Complaints Section -->
+            <TextView
+                android:id="@+id/resolved_compplaints_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Resolved Complaints"
+                android:textColor="#333333"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+
+            <FrameLayout
+                android:id="@+id/container_resolved"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:background="@android:color/white"
+                android:elevation="2dp"
+                android:layout_marginBottom="16dp">
+
+                <!-- ScrollView with ONE child: a LinearLayout -->
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:id="@+id/linear_resolved_items"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"/>
+
+                </ScrollView>
+
+                <!-- Empty message on top when no items -->
+                <TextView
+                    android:id="@+id/tv_empty_resolved"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="No resolved complaints yet..."
+                    android:gravity="center"
+                    android:textStyle="italic"
+                    android:textColor="#999999"
+                    android:textSize="14sp"
+                    android:visibility="visible"/>
+
+            </FrameLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Bottom footer -->
+    <LinearLayout
+        android:id="@+id/footer"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:background="#740938"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:padding="5dp">
+
+        <LinearLayout
+            android:id="@+id/tracking_and_updates_button"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/round_highlight"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="5dp">
+
+            <ImageView
+                android:id="@+id/tracking_icon"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginRight="10dp"
+                android:src="@drawable/tracking_icon" />
+
+            <TextView
+                android:id="@+id/tracking_label"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="left"
+                android:text="Tracking Status \nand Updates"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/submit_complaint_button"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="5dp">
+
+            <ImageView
+                android:id="@+id/feedback_icon"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/feedback_icon_inactive" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/account_settings_button"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@android:color/transparent"
+            android:padding="5dp">
+
+            <ImageView
+                android:id="@+id/settings_icon"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/settings_icon_inactive"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
