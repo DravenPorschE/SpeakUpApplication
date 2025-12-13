@@ -2,7 +2,9 @@
     <manifest xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools">
 
-        <application
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
+    <application
             android:allowBackup="true"
             android:dataExtractionRules="@xml/data_extraction_rules"
             android:fullBackupContent="@xml/backup_rules"
@@ -11,6 +13,7 @@
             android:roundIcon="@mipmap/ic_launcher_round"
             android:supportsRtl="true"
             android:theme="@style/Theme.SpeakUp">
+
             <activity
                 android:name=".MainActivity"
                 android:exported="true"
@@ -88,6 +91,22 @@
                 android:theme="@style/Theme.SpeakUp"
                 android:windowSoftInputMode="adjustPan"/>
 
+            <activity
+                android:name=".AnalyticsActivity"
+                android:exported="false"
+                android:theme="@style/Theme.SpeakUp"
+                android:windowSoftInputMode="adjustPan"/>
+
+            <service
+                android:name=".MyFirebaseMessagingService"
+                android:exported="false">
+                <intent-filter>
+                    <action android:name="com.google.firebase.MESSAGING_EVENT" />
+                </intent-filter>
+            </service>
+
+
         </application>
+
 
     </manifest>

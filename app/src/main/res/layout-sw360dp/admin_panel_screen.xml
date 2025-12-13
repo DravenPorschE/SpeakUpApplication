@@ -35,8 +35,17 @@
             android:src="@android:drawable/ic_lock_power_off"
             android:tint="@android:color/white"
             android:clickable="true"
-            android:focusable="true"/>
+            android:focusable="true"
+            android:layout_marginRight="10dp"/>
 
+        <ImageView
+            android:id="@+id/analytics_page"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:src="@drawable/bar_chart_4_bars_24dp_ffffff_fill0_wght400_grad0_opsz24"
+            android:tint="@android:color/white"/>
     </LinearLayout>
 
     <!-- Filter Section -->
@@ -61,14 +70,12 @@
             android:textStyle="bold"
             android:layout_marginBottom="12dp"/>
 
-        <!-- Filter Buttons Row -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical">
 
-            <!-- Status Filter -->
             <Spinner
                 android:id="@+id/filter_status"
                 android:layout_width="0dp"
@@ -80,7 +87,6 @@
                 android:layout_marginEnd="8dp"
                 android:entries="@array/filter_status"/>
 
-            <!-- Urgency Filter -->
             <Spinner
                 android:id="@+id/filter_urgency"
                 android:layout_width="0dp"
@@ -92,7 +98,6 @@
                 android:layout_marginEnd="8dp"
                 android:entries="@array/filter_urgency"/>
 
-            <!-- Date Filter Button -->
             <Button
                 android:id="@+id/filter_date_button"
                 android:layout_width="0dp"
@@ -106,10 +111,8 @@
                 android:drawableTint="#740938"
                 android:paddingStart="8dp"
                 android:paddingEnd="8dp"/>
-
         </LinearLayout>
 
-        <!-- Clear Filters Button -->
         <Button
             android:id="@+id/clear_filters_button"
             android:layout_width="wrap_content"
@@ -119,7 +122,6 @@
             android:textColor="#740938"
             android:background="@android:color/transparent"
             android:layout_marginTop="8dp"/>
-
     </LinearLayout>
 
     <!-- Table Header -->
@@ -175,10 +177,9 @@
             android:textStyle="bold"
             android:textColor="@android:color/white"
             android:gravity="center"/>
-
     </LinearLayout>
 
-    <!-- Scrollable Table Content -->
+    <!-- Table Content -->
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -194,7 +195,6 @@
             android:orientation="vertical"
             android:padding="8dp">
 
-            <!-- Empty State -->
             <TextView
                 android:id="@+id/tv_empty_complaints"
                 android:layout_width="match_parent"
@@ -205,9 +205,7 @@
                 android:textColor="#999999"
                 android:textSize="16sp"
                 android:visibility="visible"/>
-
         </LinearLayout>
-
     </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

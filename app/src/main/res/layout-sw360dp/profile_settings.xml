@@ -6,343 +6,401 @@
     android:layout_height="match_parent"
     android:background="#F5F5F5">
 
-    <!-- Header Bar -->
-    <LinearLayout
-        android:id="@+id/header_bar"
+    <!-- Header Background -->
+    <View
+        android:id="@+id/header_background"
         android:layout_width="0dp"
         android:layout_height="56dp"
         android:background="#740938"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:padding="16dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintEnd_toEndOf="parent" />
 
-        <ImageView
-            android:id="@+id/back_button"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@android:drawable/ic_menu_revert"
-            android:tint="@android:color/white"
-            android:clickable="true"
-            android:focusable="true"/>
+    <!-- Back Button -->
+    <ImageView
+        android:id="@+id/back_button"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@android:drawable/ic_menu_revert"
+        android:clickable="true"
+        android:focusable="true"
+        app:tint="@android:color/white"
+        app:layout_constraintTop_toTopOf="@id/header_background"
+        app:layout_constraintBottom_toBottomOf="@id/header_background"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="16dp" />
 
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Edit Profile"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="@android:color/white"
-            android:layout_marginStart="16dp"/>
+    <!-- Header Title -->
+    <TextView
+        android:id="@+id/header_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Edit Profile"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        app:layout_constraintTop_toTopOf="@id/header_background"
+        app:layout_constraintBottom_toBottomOf="@id/header_background"
+        app:layout_constraintStart_toEndOf="@id/back_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp" />
 
-    </LinearLayout>
-
-    <!-- Content -->
+    <!-- Content ScrollView -->
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintTop_toBottomOf="@id/header_bar"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/header_background"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Current Profile Display -->
-            <LinearLayout
-                android:layout_width="match_parent"
+            <!-- Current Profile Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/profile_card"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:background="@android:color/white"
-                android:orientation="vertical"
-                android:padding="24dp"
-                android:gravity="center"
                 android:elevation="2dp"
-                android:layout_marginBottom="24dp">
+                app:cardBackgroundColor="@android:color/white"
+                app:cardCornerRadius="4dp"
+                app:cardElevation="2dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Current Profile"
-                    android:textSize="14sp"
-                    android:textColor="#666666"
-                    android:layout_marginBottom="16dp"/>
+                    android:padding="24dp">
 
-                <!-- Selected Profile Icon -->
-                <ImageView
-                    android:id="@+id/selected_profile_icon"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:src="@android:drawable/ic_menu_myplaces"
-                    android:background="@drawable/round_highlight"
-                    android:padding="16dp"
-                    android:tint="@android:color/white"
-                    android:layout_marginBottom="16dp"/>
+                    <TextView
+                        android:id="@+id/current_profile_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Current Profile"
+                        android:textSize="14sp"
+                        android:textColor="#666666"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
 
-                <TextView
-                    android:id="@+id/profile_name"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="John Doe"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:textColor="#333333"/>
+                    <ImageView
+                        android:id="@+id/selected_profile_icon"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:src="@android:drawable/ic_menu_myplaces"
+                        android:background="@drawable/round_highlight"
+                        android:padding="16dp"
+                        app:tint="@android:color/white"
+                        app:layout_constraintTop_toBottomOf="@id/current_profile_label"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:layout_marginTop="16dp" />
 
-                <TextView
-                    android:id="@+id/profile_email"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="johndoe@example.com"
-                    android:textSize="14sp"
-                    android:textColor="#999999"
-                    android:layout_marginTop="4dp"/>
+                    <TextView
+                        android:id="@+id/profile_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="John Doe"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#333333"
+                        app:layout_constraintTop_toBottomOf="@id/selected_profile_icon"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:layout_marginTop="16dp" />
 
-            </LinearLayout>
+                    <TextView
+                        android:id="@+id/profile_email"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="johndoe@example.com"
+                        android:textSize="14sp"
+                        android:textColor="#999999"
+                        app:layout_constraintTop_toBottomOf="@id/profile_name"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:layout_marginTop="4dp" />
 
-            <!-- Anonymous Mode Section -->
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <!-- Privacy Section Label -->
             <TextView
-                android:layout_width="match_parent"
+                android:id="@+id/privacy_label"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:text="PRIVACY"
                 android:textSize="12sp"
                 android:textColor="#666666"
                 android:textStyle="bold"
-                android:layout_marginBottom="8dp"/>
+                app:layout_constraintTop_toBottomOf="@id/profile_card"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="24dp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <!-- Anonymous Mode Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/anonymous_card"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:background="@android:color/white"
-                android:orientation="vertical"
                 android:elevation="2dp"
-                android:layout_marginBottom="24dp">
+                app:cardBackgroundColor="@android:color/white"
+                app:cardCornerRadius="4dp"
+                app:cardElevation="2dp"
+                app:layout_constraintTop_toBottomOf="@id/privacy_label"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="8dp">
 
-                <LinearLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:padding="16dp"
-                    android:gravity="center_vertical">
+                    android:padding="16dp">
 
                     <ImageView
+                        android:id="@+id/anonymous_icon"
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:src="@android:drawable/ic_menu_view"
-                        android:tint="#740938"/>
+                        app:tint="#740938"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
 
-                    <LinearLayout
+                    <TextView
+                        android:id="@+id/anonymous_title"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:layout_marginStart="16dp">
+                        android:text="Anonymous Mode"
+                        android:textSize="16sp"
+                        android:textColor="#333333"
+                        android:textStyle="bold"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/anonymous_icon"
+                        app:layout_constraintEnd_toStartOf="@id/anonymous_mode_switch"
+                        android:layout_marginStart="16dp" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Anonymous Mode"
-                            android:textSize="16sp"
-                            android:textColor="#333333"
-                            android:textStyle="bold"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Hide your identity in complaints"
-                            android:textSize="12sp"
-                            android:textColor="#999999"
-                            android:layout_marginTop="2dp"/>
-
-                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/anonymous_subtitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Hide your identity in complaints"
+                        android:textSize="12sp"
+                        android:textColor="#999999"
+                        app:layout_constraintTop_toBottomOf="@id/anonymous_title"
+                        app:layout_constraintStart_toEndOf="@id/anonymous_icon"
+                        app:layout_constraintEnd_toStartOf="@id/anonymous_mode_switch"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="2dp" />
 
                     <Switch
                         android:id="@+id/anonymous_mode_switch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:thumbTint="#740938"
-                        android:trackTint="#CCCCCC"/>
+                        android:trackTint="#CCCCCC"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
 
-                </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
-            </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-            <!-- Profile Icon Selection -->
+            <!-- Profile Icon Selection Label -->
             <TextView
-                android:layout_width="match_parent"
+                android:id="@+id/icon_selection_label"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:text="CHOOSE PROFILE ICON"
                 android:textSize="12sp"
                 android:textColor="#666666"
                 android:textStyle="bold"
-                android:layout_marginBottom="8dp"/>
+                app:layout_constraintTop_toBottomOf="@id/anonymous_card"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="24dp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <!-- Profile Icons Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/icons_card"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:background="@android:color/white"
-                android:orientation="vertical"
-                android:padding="20dp"
                 android:elevation="2dp"
-                android:layout_marginBottom="24dp">
+                app:cardBackgroundColor="@android:color/white"
+                app:cardCornerRadius="4dp"
+                app:cardElevation="2dp"
+                app:layout_constraintTop_toBottomOf="@id/icon_selection_label"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="8dp">
 
-                <!-- Row 1 -->
-                <LinearLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center"
-                    android:layout_marginBottom="16dp">
+                    android:padding="20dp">
 
+                    <!-- Row 1 Icons -->
                     <ImageView
                         android:id="@+id/profile_icon_1"
                         android:layout_width="0dp"
                         android:layout_height="60dp"
-                        android:layout_weight="1"
                         android:src="@android:drawable/ic_menu_myplaces"
                         android:background="@drawable/round_highlight"
                         android:padding="12dp"
-                        android:tint="@android:color/white"
-                        android:layout_margin="4dp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true"
+                        app:tint="@android:color/white"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/profile_icon_2"
+                        app:layout_constraintWidth_percent="0.3"
+                        app:layout_constraintHorizontal_chainStyle="spread" />
 
                     <ImageView
                         android:id="@+id/profile_icon_2"
                         android:layout_width="0dp"
                         android:layout_height="60dp"
-                        android:layout_weight="1"
                         android:src="@android:drawable/ic_menu_compass"
                         android:background="@drawable/round_highlight"
                         android:padding="12dp"
-                        android:tint="@android:color/white"
-                        android:layout_margin="4dp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true"
+                        app:tint="@android:color/white"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/profile_icon_1"
+                        app:layout_constraintEnd_toStartOf="@id/profile_icon_3"
+                        app:layout_constraintWidth_percent="0.3" />
 
                     <ImageView
                         android:id="@+id/profile_icon_3"
                         android:layout_width="0dp"
                         android:layout_height="60dp"
-                        android:layout_weight="1"
                         android:src="@android:drawable/ic_menu_camera"
                         android:background="@drawable/round_highlight"
                         android:padding="12dp"
-                        android:tint="@android:color/white"
-                        android:layout_margin="4dp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true"
+                        app:tint="@android:color/white"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/profile_icon_2"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintWidth_percent="0.3" />
 
-                </LinearLayout>
-
-                <!-- Row 2 -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center"
-                    android:layout_marginBottom="16dp">
-
+                    <!-- Row 2 Icons -->
                     <ImageView
                         android:id="@+id/profile_icon_4"
                         android:layout_width="0dp"
                         android:layout_height="60dp"
-                        android:layout_weight="1"
                         android:src="@android:drawable/ic_menu_gallery"
                         android:background="@drawable/round_highlight"
                         android:padding="12dp"
-                        android:tint="@android:color/white"
-                        android:layout_margin="4dp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true"
+                        app:tint="@android:color/white"
+                        app:layout_constraintTop_toBottomOf="@id/profile_icon_1"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/profile_icon_5"
+                        app:layout_constraintWidth_percent="0.3"
+                        android:layout_marginTop="16dp" />
 
                     <ImageView
                         android:id="@+id/profile_icon_5"
                         android:layout_width="0dp"
                         android:layout_height="60dp"
-                        android:layout_weight="1"
                         android:src="@android:drawable/ic_menu_preferences"
                         android:background="@drawable/round_highlight"
                         android:padding="12dp"
-                        android:tint="@android:color/white"
-                        android:layout_margin="4dp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true"
+                        app:tint="@android:color/white"
+                        app:layout_constraintTop_toBottomOf="@id/profile_icon_2"
+                        app:layout_constraintStart_toEndOf="@id/profile_icon_4"
+                        app:layout_constraintEnd_toStartOf="@id/profile_icon_6"
+                        app:layout_constraintWidth_percent="0.3"
+                        android:layout_marginTop="16dp" />
 
                     <ImageView
                         android:id="@+id/profile_icon_6"
                         android:layout_width="0dp"
                         android:layout_height="60dp"
-                        android:layout_weight="1"
                         android:src="@android:drawable/ic_menu_agenda"
                         android:background="@drawable/round_highlight"
                         android:padding="12dp"
-                        android:tint="@android:color/white"
-                        android:layout_margin="4dp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true"
+                        app:tint="@android:color/white"
+                        app:layout_constraintTop_toBottomOf="@id/profile_icon_3"
+                        app:layout_constraintStart_toEndOf="@id/profile_icon_5"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintWidth_percent="0.3"
+                        android:layout_marginTop="16dp" />
 
-                </LinearLayout>
-
-                <!-- Row 3 -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center">
-
+                    <!-- Row 3 Icons -->
                     <ImageView
                         android:id="@+id/profile_icon_7"
                         android:layout_width="0dp"
                         android:layout_height="60dp"
-                        android:layout_weight="1"
                         android:src="@android:drawable/ic_menu_send"
                         android:background="@drawable/round_highlight"
                         android:padding="12dp"
-                        android:tint="@android:color/white"
-                        android:layout_margin="4dp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true"
+                        app:tint="@android:color/white"
+                        app:layout_constraintTop_toBottomOf="@id/profile_icon_4"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/profile_icon_8"
+                        app:layout_constraintWidth_percent="0.3"
+                        android:layout_marginTop="16dp" />
 
                     <ImageView
                         android:id="@+id/profile_icon_8"
                         android:layout_width="0dp"
                         android:layout_height="60dp"
-                        android:layout_margin="4dp"
-                        android:layout_weight="1"
+                        android:src="@android:drawable/ic_menu_manage"
                         android:background="@drawable/round_highlight"
+                        android:padding="12dp"
                         android:clickable="true"
                         android:focusable="true"
-                        android:padding="12dp"
-                        android:src="@android:drawable/ic_menu_recent_history"
-                        android:tint="@android:color/white" />
+                        app:tint="@android:color/white"
+                        app:layout_constraintTop_toBottomOf="@id/profile_icon_5"
+                        app:layout_constraintStart_toEndOf="@id/profile_icon_7"
+                        app:layout_constraintEnd_toStartOf="@id/profile_icon_9"
+                        app:layout_constraintWidth_percent="0.3"
+                        android:layout_marginTop="16dp" />
 
                     <ImageView
                         android:id="@+id/profile_icon_9"
                         android:layout_width="0dp"
                         android:layout_height="60dp"
-                        android:layout_weight="1"
                         android:src="@android:drawable/ic_menu_today"
                         android:background="@drawable/round_highlight"
                         android:padding="12dp"
-                        android:tint="@android:color/white"
-                        android:layout_margin="4dp"
                         android:clickable="true"
-                        android:focusable="true"/>
+                        android:focusable="true"
+                        app:tint="@android:color/white"
+                        app:layout_constraintTop_toBottomOf="@id/profile_icon_6"
+                        app:layout_constraintStart_toEndOf="@id/profile_icon_8"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintWidth_percent="0.3"
+                        android:layout_marginTop="16dp" />
 
-                </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
-            </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
             <!-- Save Button -->
             <Button
                 android:id="@+id/save_profile_button"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="56dp"
                 android:text="Save Changes"
                 android:background="@drawable/gradient_background"
@@ -350,9 +408,13 @@
                 android:textStyle="bold"
                 android:textSize="16sp"
                 android:elevation="4dp"
-                android:layout_marginBottom="16dp"/>
+                app:layout_constraintTop_toBottomOf="@id/icons_card"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="16dp" />
 
-        </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
     </ScrollView>
 

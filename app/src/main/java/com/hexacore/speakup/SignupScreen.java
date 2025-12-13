@@ -22,6 +22,7 @@ import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -49,6 +50,8 @@ public class SignupScreen extends AppCompatActivity {
     Map<String, Object> user_credentials;
 
     private boolean passwordVisible = false;
+
+    String FCM_TOKEN;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -157,6 +160,7 @@ public class SignupScreen extends AppCompatActivity {
         userInfo.put("complaint", complaintInfo);
 
         user_credentials.put("isAdmin", false);
+        user_credentials.put("fcm_token", FCM_TOKEN);
 
         db.collection("speakupUsers")
                 .add(userInfo)
@@ -238,11 +242,26 @@ public class SignupScreen extends AppCompatActivity {
                             // EMAIL DOES NOT EXIST (Safe to create user)
                             Toast.makeText(this, "Email is available. Creating user...", Toast.LENGTH_SHORT).show();
 
-                            signUpAction(name, email, password);
+                            FirebaseMessaging.getInstance().getToken()
+                                    .addOnCompleteListener(newTask -> {
+                                        if (!newTask.isSuccessful()) {
+                                            Log.w("FCM", "Fetching FCM registration token failed", newTask.getException());
+                                            // Still proceed without token
+                                            signUpAction(name, email, password);
+                                            return;
+                                        }
 
-                            Intent newIntent = new Intent(SignupScreen.this, TrackingAndStatusUpdatesScreen.class);
-                            startActivity(newIntent);
-                            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+                                        // Get new FCM registration token
+                                        String token = newTask.getResult();
+                                        FCM_TOKEN = token;
+                                        Log.d("FCM", "FCM Token: " + token);
+
+                                        // Now call sign-up with the token available
+                                        signUpAction(name, email, password);
+                                    });
+
+
+                            signUpAction(name, email, password);
                         }
                     } else {
                         // ERROR

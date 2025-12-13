@@ -41,6 +41,7 @@
 
     <!-- Scrollable Content -->
     <ScrollView
+        android:id="@+id/scroll_view"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintTop_toBottomOf="@id/header_bar"
@@ -91,7 +92,7 @@
                     android:layout_marginTop="4dp"/>
             </LinearLayout>
 
-            <!-- Section: About SpeakUp -->
+            <!-- Section: About -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -188,7 +189,6 @@
                     android:layout_height="1dp"
                     android:background="#EEEEEE"
                     android:layout_marginVertical="8dp"/>
-
             </LinearLayout>
 
         </LinearLayout>

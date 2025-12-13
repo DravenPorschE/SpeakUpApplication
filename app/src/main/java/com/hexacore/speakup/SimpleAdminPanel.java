@@ -3,6 +3,7 @@ package com.hexacore.speakup;
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.AdapterView;
@@ -18,11 +19,19 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 
+import org.json.JSONObject;
+
+import java.io.FileInputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,6 +39,7 @@ import java.util.Map;
 public class SimpleAdminPanel extends AppCompatActivity {
 
     ImageView logoutButton;
+    ImageView analyticsPage;
     Spinner filterStatus;
     Spinner filterUrgency;
     Button filterDateButton;
@@ -51,7 +61,7 @@ public class SimpleAdminPanel extends AppCompatActivity {
         setContentView(R.layout.admin_panel_screen);
 
         // Set status bar color
-        getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.my_background_color));
+        getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.secondary_color));
 
         logoutButton = findViewById(R.id.logout_button);
         filterStatus = findViewById(R.id.filter_status);
@@ -60,6 +70,7 @@ public class SimpleAdminPanel extends AppCompatActivity {
         clearFiltersButton = findViewById(R.id.clear_filters_button);
         complaintsTableContainer = findViewById(R.id.complaints_table_container);
         tvEmptyComplaints = findViewById(R.id.tv_empty_complaints);
+        analyticsPage = findViewById(R.id.analytics_page);
 
         db = FirebaseFirestore.getInstance();
 
@@ -127,6 +138,12 @@ public class SimpleAdminPanel extends AppCompatActivity {
             selectedUrgency = "All Urgency";
             selectedDate = "";
             applyFilters();
+        });
+
+        analyticsPage.setOnClickListener(v -> {
+            Intent intent = new Intent(SimpleAdminPanel.this, AnalyticsActivity.class);
+            startActivity(intent);
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
         });
 
         loadAllComplaints();
@@ -318,6 +335,21 @@ public class SimpleAdminPanel extends AppCompatActivity {
         TextView dialogUserName = dialogView.findViewById(R.id.dialog_user_name);
         Spinner statusSpinner = dialogView.findViewById(R.id.status_spinner);
 
+// FIX: set default selection
+        String currentStatus = (String) complaint.get("status");
+        String[] statusArray = getResources().getStringArray(R.array.admin_status_options);
+
+        int index = 0;
+        for (int i = 0; i < statusArray.length; i++) {
+            if (statusArray[i].equalsIgnoreCase(currentStatus)) {
+                index = i;
+                break;
+            }
+        }
+
+        statusSpinner.setSelection(index);
+
+
         dialogTicket.setText((String) complaint.get("ticket_number"));
         dialogTitle.setText((String) complaint.get("subject_title"));
         dialogCategory.setText("Category: " + complaint.get("category"));
@@ -350,13 +382,85 @@ public class SimpleAdminPanel extends AppCompatActivity {
                 .document(userId)
                 .update("complaint." + complaintId + ".status", newStatus)
                 .addOnSuccessListener(aVoid -> {
+
+                    // Notify admin locally
                     Toast.makeText(this, "Status updated to: " + newStatus,
                             Toast.LENGTH_SHORT).show();
-                    loadAllComplaints(); // Reload complaints
+
+                    // Reload complaints
+                    loadAllComplaints();
+
+                    // Fetch the user's FCM token
+                    db.collection("speakupUsers").document(userId).get()
+                            .addOnSuccessListener(docSnapshot -> {
+                                if (docSnapshot.exists()) {
+                                    Map<String, Object> userCredentials = (Map<String, Object>) docSnapshot.get("user_credentials");
+                                    if (userCredentials != null) {
+                                        String fcmToken = (String) userCredentials.get("fcm_token");
+                                        if (fcmToken != null && !fcmToken.isEmpty()) {
+                                            // Send notification
+                                            FCMHelper.sendNotification(this, fcmToken,
+                                                    "Complaint Status Updated",
+                                                    "Your complaint '" + complaint.get("subject_title") + "' is now " + newStatus.toUpperCase());
+                                        }
+                                    }
+                                }
+                            })
+                            .addOnFailureListener(e -> {
+                                Log.e("FCM", "Failed to get user token: " + e.getMessage());
+                            });
+
                 })
                 .addOnFailureListener(e -> {
                     Toast.makeText(this, "Failed to update: " + e.getMessage(),
                             Toast.LENGTH_SHORT).show();
                 });
     }
+
+    private void sendFCMNotification(String token, String title, String message) {
+        new Thread(() -> {
+            try {
+                // 1. Load service account JSON
+                FileInputStream serviceAccount = new FileInputStream("/assets/speakup-63d20-78cb3eaa9531.json");
+                GoogleCredentials credentials = GoogleCredentials.fromStream(serviceAccount)
+                        .createScoped(Collections.singletonList("https://www.googleapis.com/auth/firebase.messaging"));
+                credentials.refreshIfExpired();
+                String accessToken = credentials.getAccessToken().getTokenValue();
+
+                // 2. Build JSON payload
+                JSONObject json = new JSONObject();
+                JSONObject messageJson = new JSONObject();
+                messageJson.put("token", token);
+
+                JSONObject notification = new JSONObject();
+                notification.put("title", title);
+                notification.put("body", message);
+
+                messageJson.put("notification", notification);
+                json.put("message", messageJson);
+
+                // 3. Send HTTP request
+                URL url = new URL("https://fcm.googleapis.com/v1/projects/speakup-63d20/messages:send");
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("POST");
+                conn.setRequestProperty("Authorization", "Bearer " + accessToken);
+                conn.setRequestProperty("Content-Type", "application/json; UTF-8");
+                conn.setDoOutput(true);
+
+                OutputStream os = conn.getOutputStream();
+                os.write(json.toString().getBytes("UTF-8"));
+                os.close();
+
+                int responseCode = conn.getResponseCode();
+                Log.d("FCM", "Response Code : " + responseCode);
+                conn.disconnect();
+
+            } catch (Exception e) {
+                Log.e("FCM", "Error sending FCM: " + e.getMessage());
+            }
+        }).start();
+    }
+
+
+
 }

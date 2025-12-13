@@ -6,33 +6,33 @@
     android:layout_height="match_parent"
     android:background="#F5F5F5">
 
-    <!-- Your page content -->
+    <!-- Scrollable Content -->
     <ScrollView
         android:id="@+id/content"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@+id/footer"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintEnd_toEndOf="parent"
+        android:clipToPadding="false"
+        android:padding="12dp">
 
-        <!-- content inside -->
         <LinearLayout
             android:id="@+id/scrollable_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:orientation="vertical">
 
             <!-- Header -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Tracking Status"
-                android:textSize="28sp"
+                android:textSize="24sp"
                 android:textStyle="bold"
                 android:textColor="#740938"
-                android:layout_marginBottom="24dp"/>
+                android:layout_marginBottom="20dp"/>
 
             <!-- Pending Complaints Section -->
             <TextView
@@ -41,33 +41,30 @@
                 android:layout_height="wrap_content"
                 android:text="Pending Complaints"
                 android:textColor="#333333"
-                android:textSize="18sp"
+                android:textSize="16sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="12dp"/>
+                android:layout_marginBottom="8dp"/>
 
             <FrameLayout
                 android:id="@+id/container_pending"
                 android:layout_width="match_parent"
-                android:layout_height="180dp"
+                android:layout_height="160dp"
                 android:background="@android:color/white"
                 android:elevation="2dp"
-                android:layout_marginBottom="24dp">
+                android:layout_marginBottom="16dp">
 
-                <!-- ScrollView with ONE child: a LinearLayout -->
                 <ScrollView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:padding="12dp">
+                    android:padding="8dp">
 
                     <LinearLayout
                         android:id="@+id/linear_pending_items"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"/>
-
                 </ScrollView>
 
-                <!-- Empty message on top when no items -->
                 <TextView
                     android:id="@+id/tv_empty_pending"
                     android:layout_width="match_parent"
@@ -76,9 +73,8 @@
                     android:gravity="center"
                     android:textStyle="italic"
                     android:textColor="#999999"
-                    android:textSize="14sp"
+                    android:textSize="13sp"
                     android:visibility="visible"/>
-
             </FrameLayout>
 
             <!-- Reviewed Complaints Section -->
@@ -88,33 +84,30 @@
                 android:layout_height="wrap_content"
                 android:text="Reviewed Complaints"
                 android:textColor="#333333"
-                android:textSize="18sp"
+                android:textSize="16sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="12dp"/>
+                android:layout_marginBottom="8dp"/>
 
             <FrameLayout
                 android:id="@+id/container_reviewed"
                 android:layout_width="match_parent"
-                android:layout_height="180dp"
+                android:layout_height="160dp"
                 android:background="@android:color/white"
                 android:elevation="2dp"
-                android:layout_marginBottom="24dp">
+                android:layout_marginBottom="16dp">
 
-                <!-- ScrollView with ONE child: a LinearLayout -->
                 <ScrollView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:padding="12dp">
+                    android:padding="8dp">
 
                     <LinearLayout
                         android:id="@+id/linear_reviewed_items"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"/>
-
                 </ScrollView>
 
-                <!-- Empty message on top when no items -->
                 <TextView
                     android:id="@+id/tv_empty_reviewed"
                     android:layout_width="match_parent"
@@ -123,9 +116,8 @@
                     android:gravity="center"
                     android:textStyle="italic"
                     android:textColor="#999999"
-                    android:textSize="14sp"
+                    android:textSize="13sp"
                     android:visibility="visible"/>
-
             </FrameLayout>
 
             <!-- Resolved Complaints Section -->
@@ -135,33 +127,30 @@
                 android:layout_height="wrap_content"
                 android:text="Resolved Complaints"
                 android:textColor="#333333"
-                android:textSize="18sp"
+                android:textSize="16sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="12dp"/>
+                android:layout_marginBottom="8dp"/>
 
             <FrameLayout
                 android:id="@+id/container_resolved"
                 android:layout_width="match_parent"
-                android:layout_height="180dp"
+                android:layout_height="160dp"
                 android:background="@android:color/white"
                 android:elevation="2dp"
                 android:layout_marginBottom="16dp">
 
-                <!-- ScrollView with ONE child: a LinearLayout -->
                 <ScrollView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:padding="12dp">
+                    android:padding="8dp">
 
                     <LinearLayout
                         android:id="@+id/linear_resolved_items"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"/>
-
                 </ScrollView>
 
-                <!-- Empty message on top when no items -->
                 <TextView
                     android:id="@+id/tv_empty_resolved"
                     android:layout_width="match_parent"
@@ -170,16 +159,15 @@
                     android:gravity="center"
                     android:textStyle="italic"
                     android:textColor="#999999"
-                    android:textSize="14sp"
+                    android:textSize="13sp"
                     android:visibility="visible"/>
-
             </FrameLayout>
 
         </LinearLayout>
 
     </ScrollView>
 
-    <!-- Bottom footer -->
+    <!-- Bottom Footer (fixed) -->
     <LinearLayout
         android:id="@+id/footer"
         android:layout_width="match_parent"
@@ -204,19 +192,19 @@
 
             <ImageView
                 android:id="@+id/tracking_icon"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:layout_marginRight="10dp"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginEnd="8dp"
                 android:src="@drawable/tracking_icon" />
 
             <TextView
                 android:id="@+id/tracking_label"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:gravity="left"
+                android:gravity="center_vertical"
                 android:text="Tracking Status \nand Updates"
                 android:textColor="@color/white"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
         </LinearLayout>
@@ -232,8 +220,8 @@
 
             <ImageView
                 android:id="@+id/feedback_icon"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
                 android:src="@drawable/feedback_icon_inactive" />
 
         </LinearLayout>
@@ -249,8 +237,8 @@
 
             <ImageView
                 android:id="@+id/settings_icon"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
                 android:src="@drawable/settings_icon_inactive"/>
 
         </LinearLayout>
